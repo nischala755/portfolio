@@ -1,0 +1,9 @@
+node_modules
+.next
+.next-fresh
+out
+.env*
+!.env.example
+*.tsbuildinfo
+backend/.venv
+backend/*.db
