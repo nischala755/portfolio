@@ -1,143 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  FileText,
-  Github,
-  Linkedin,
-  Mail,
-  MoveRight,
-  Quote,
-  Sparkles,
-} from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { projects } from "@/lib/content";
 import { profileLinks } from "@/lib/links";
-import { StartHereLauncher } from "@/components/start-here-launcher";
 
-const featuredSlugs = ["nexus", "ubid-mesh", "qneurogen"];
-const featuredProjects = featuredSlugs
-  .map((slug) => projects.find((project) => project.slug === slug))
-  .filter((project): project is (typeof projects)[number] => Boolean(project));
-
-const facts = [
-  ["9.94", "CGPA / 10"],
-  ["3", "national wins"],
-  ["10", "Top-5 finishes"],
-  ["4", "publication records"],
-];
+const featuredSlugs = ["nexus", "ubid-mesh", "qneurogen", "sahayak-ai"];
+const featuredProjects = featuredSlugs.map((slug) => projects.find((project) => project.slug === slug)).filter((project): project is (typeof projects)[number] => Boolean(project));
+const paths = [{ name: "Work", detail: "Products & systems", href: "/projects" }, { name: "Research", detail: "Questions & publications", href: "/research" }, { name: "About", detail: "The person behind the work", href: "/about" }];
 
 export default function Home() {
-  return (
-    <main className="overflow-hidden">
-      <div className="noise" aria-hidden="true" />
-      <StartHereLauncher />
-
-      <section className="mx-auto max-w-6xl px-6 pb-12 pt-8 lg:px-8 lg:pb-16 lg:pt-10">
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_.7fr] lg:items-start">
-          <div>
-            <p className="text-xs uppercase tracking-[.18em] text-accent">
-              Nischala G. S. &middot; Bengaluru, India
-            </p>
-            <h1 className="mt-5 max-w-4xl text-5xl font-medium tracking-[-.065em] sm:text-6xl lg:text-[4.75rem] lg:leading-[.92]">
-              Engineering ideas
-              <br />
-              into useful systems<span className="text-accent">.</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-muted">
-              I build applied AI and backend systems with a practical bias: understand the constraint, make the work measurable, and leave it easier to use than before.
-            </p>
-
-            <blockquote className="mt-5 max-w-xl text-base italic leading-7 text-[#49443c]">
-              &ldquo;Good engineering makes the complex clear, the useful reliable, and the next decision easier.&rdquo;
-            </blockquote>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/projects" className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-canvas transition hover:bg-[#393731]">
-                View selected work <MoveRight size={16} />
-              </Link>
-              <a href={profileLinks.resume} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm transition hover:bg-[#ede8df]">
-                <FileText size={16} /> R&eacute;sum&eacute;
-              </a>
-            </div>
-
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-              <a className="inline-flex items-center gap-1.5 hover:text-ink" href={profileLinks.email}><Mail size={14} /> Email</a>
-              <a className="inline-flex items-center gap-1.5 hover:text-ink" href={profileLinks.linkedin} target="_blank" rel="noreferrer"><Linkedin size={14} /> LinkedIn</a>
-              <a className="inline-flex items-center gap-1.5 hover:text-ink" href={profileLinks.github} target="_blank" rel="noreferrer"><Github size={14} /> GitHub</a>
-            </div>
-          </div>
-
-          <aside className="justify-self-start lg:justify-self-end lg:pt-16">
-            <div className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-line bg-panel p-2 shadow-[0_16px_40px_rgba(40,35,28,.08)]">
-              <Image src="/images/nischala-gs-profile.png" alt="Nischala G. S." width={800} height={800} priority className="aspect-[4/5] w-full rounded-xl object-cover" />
-              <div className="absolute inset-x-5 bottom-5 rounded-xl border border-white/15 bg-[#201f1b]/88 px-4 py-3 backdrop-blur">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm text-white">AI &amp; ML Engineering</p>
-                  <Sparkles size={16} className="text-blue-200" />
-                </div>
-                <p className="mt-1 text-xs text-white/70">BNM Institute of Technology</p>
-              </div>
-            </div>
-          </aside>
-        </div>
-
-        <div className="mt-12 grid border-y border-line sm:grid-cols-4">
-          {facts.map(([value, label]) => (
-            <div key={label} className="border-b border-line py-5 last:border-b-0 sm:border-b-0 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0">
-              <p className="text-3xl font-medium tracking-tight">{value}</p>
-              <p className="mt-1 text-xs uppercase tracking-[.14em] text-muted">{label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-        <div className="flex flex-col gap-4 border-b border-line pb-7 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs uppercase tracking-[.18em] text-accent">Selected work</p>
-            <h2 className="mt-4 text-4xl font-medium tracking-[-.05em] sm:text-5xl">A few systems,<br />properly explored.</h2>
-          </div>
-          <p className="max-w-xs text-sm leading-6 text-muted">Each project opens into a source-backed implementation record and an interactive system flow.</p>
-        </div>
-        <div>
-          {featuredProjects.map((project, index) => (
-            <Link key={project.slug} href={`/projects/${project.slug}`} className="group grid gap-5 border-b border-line py-8 transition sm:grid-cols-[4rem_1fr_auto] sm:items-center">
-              <p className="text-sm text-zinc-600">0{index + 1}</p>
-              <div>
-                <p className="text-xs uppercase tracking-[.14em] text-accent">{project.category}</p>
-                <h3 className="mt-3 text-2xl font-medium tracking-tight sm:text-3xl">{project.title}</h3>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">{project.summary}</p>
-              </div>
-              <ArrowUpRight size={22} className="text-zinc-500 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-ink" />
-            </Link>
-          ))}
-        </div>
-        <Link href="/projects" className="mt-8 inline-flex items-center gap-2 text-sm text-accent hover:text-[#163e70]">All projects <ArrowUpRight size={15} /></Link>
-      </section>
-
-      <section className="border-y border-line bg-white/35">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
-          <div>
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[.18em] text-accent"><Quote size={16} /> Working approach</div>
-            <h2 className="mt-5 max-w-2xl text-4xl font-medium leading-tight tracking-[-.05em] sm:text-5xl">Build with care. Explain with clarity. Improve what people rely on.</h2>
-          </div>
-          <div className="space-y-7 text-sm leading-7 text-muted">
-            <p><span className="text-ink">Begin with context.</span> The right system starts with the people, constraints, and outcome it must serve.</p>
-            <p><span className="text-ink">Make the work legible.</span> Favor decisions that can be measured, explained, and improved over time.</p>
-            <p><span className="text-ink">Stay open to revision.</span> Use experiments and feedback to turn learning into better engineering.</p>
-            <Link href="/about" className="inline-flex items-center gap-2 text-accent hover:text-[#163e70]">More about me <ArrowUpRight size={15} /></Link>
-          </div>
-        </div>
-      </section>
-
-      <footer className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between lg:px-8">
-        <p>&copy; {new Date().getFullYear()} Nischala G. S.</p>
-        <div className="flex gap-4">
-          <a href={profileLinks.email} className="hover:text-ink">Email</a>
-          <a href={profileLinks.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href={profileLinks.github} target="_blank" rel="noreferrer">GitHub</a>
-        </div>
-      </footer>
-    </main>
-  );
+  return <main>
+    <section className="stage stage-grid relative overflow-hidden"><div className="mx-auto max-w-7xl px-5 pb-9 pt-12 sm:px-8 lg:pb-14 lg:pt-20"><div className="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr]"><div><p className="text-xs font-semibold uppercase tracking-[.22em] lime">Nischala G. S. / Bengaluru</p><h1 className="mt-8 max-w-4xl text-[clamp(3.6rem,7.8vw,8rem)] font-medium leading-[.88] tracking-[-.075em]">Curiosity,<br /><span className="font-serif font-normal italic lime">put to work.</span></h1><p className="mt-9 max-w-xl text-lg leading-8 text-[#c5c8bd]">I work across applied AI, backend systems, and research. I like taking an interesting idea past the prototype and finding out whether it helps in the real world.</p><div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4 text-sm"><Link href="#work" className="inline-flex items-center gap-2 rounded-full bg-[#d8fa70] px-6 py-3 font-semibold text-[#20221e] transition hover:bg-white">See the work <ArrowDown size={17} /></Link><a href={profileLinks.resume} className="border-b border-[#f3f2ed]/50 pb-1 transition hover:border-[#d8fa70] hover:text-[#d8fa70]">Résumé</a><a href={profileLinks.email} className="border-b border-[#f3f2ed]/50 pb-1 transition hover:border-[#d8fa70] hover:text-[#d8fa70]">Email</a></div></div><div className="relative mx-auto w-full max-w-md"><div className="absolute -right-5 -top-5 h-44 w-44 rounded-full bg-[#d8fa70] opacity-90 sm:h-60 sm:w-60" aria-hidden="true" /><div className="relative aspect-[4/4.5] overflow-hidden rounded-[2rem] border border-white/20 bg-[#58664e]"><Image src="/images/nischala-gs-profile.png" alt="Portrait of Nischala G. S." fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover object-[center_30%]" /></div><p className="mt-4 text-right font-serif text-lg italic text-[#c5c8bd]">The work should speak clearly.</p></div></div><div className="mt-16 grid gap-3 border-t border-white/20 pt-7 sm:grid-cols-3">{paths.map((path) => <Link key={path.href} href={path.href} className="index-link group flex items-center justify-between border-b border-white/20 py-3 sm:border-b-0 sm:border-r sm:py-2 sm:pr-5 sm:last:border-r-0"><span><span className="block text-lg font-medium">{path.name}</span><span className="mt-1 block text-xs text-[#a8aea3]">{path.detail}</span></span><ArrowUpRight size={18} className="lime transition group-hover:translate-x-1 group-hover:-translate-y-1" /></Link>)}</div></div></section>
+    <section id="work" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28"><div className="grid gap-9 lg:grid-cols-[.85fr_1.15fr]"><div><p className="editorial-label">Selected work</p><h2 className="mt-5 max-w-md text-5xl font-medium leading-[1.03] tracking-[-.06em] sm:text-6xl">A few things I&apos;ve built.</h2><p className="mt-6 max-w-sm text-base leading-7 text-muted">Some are deployed products. Some are research systems. Each project has a closer look at the implementation.</p><Link href="/projects" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">Browse all projects <ArrowUpRight size={16} /></Link></div><div className="border-t border-line">{featuredProjects.map((project) => <Link href={`/projects/${project.slug}`} key={project.slug} className="index-link group flex items-center justify-between gap-5 border-b border-line py-7"><div><p className="editorial-label">{project.category}</p><h3 className="mt-2 text-2xl font-medium tracking-tight sm:text-3xl">{project.title}</h3><p className="mt-2 max-w-lg text-sm leading-6 text-muted">{project.summary}</p></div><ArrowUpRight size={21} className="shrink-0 text-accent transition group-hover:translate-x-1 group-hover:-translate-y-1" /></Link>)}</div></div></section>
+    <section className="border-y border-line bg-[#e7e9df]"><div className="mx-auto grid max-w-7xl gap-9 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:py-24"><div><p className="editorial-label">Beyond the project list</p><h2 className="mt-5 max-w-xl font-serif text-4xl italic leading-tight sm:text-5xl">There is always another question worth asking.</h2></div><div className="flex flex-col justify-center"><p className="max-w-xl text-lg leading-8 text-[#50564d]">Research, teaching, and technical communities keep my thinking honest. I am still learning, and I want the work to be understandable to the people it is for.</p><div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium"><Link href="/research" className="border-b border-ink pb-1 hover:text-accent">Research</Link><Link href="/achievements" className="border-b border-ink pb-1 hover:text-accent">Achievements</Link><Link href="/experience" className="border-b border-ink pb-1 hover:text-accent">Experience</Link></div></div></div></section>
+    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8"><p className="editorial-label">Get in touch</p><div className="mt-5 flex flex-wrap items-end justify-between gap-8"><h2 className="max-w-3xl text-5xl font-medium leading-[1.02] tracking-[-.06em] sm:text-7xl">Have something<br /><span className="font-serif font-normal italic">worth exploring?</span></h2><div className="flex gap-3"><a href={profileLinks.email} aria-label="Email Nischala" className="grid h-12 w-12 place-items-center rounded-full border border-line transition hover:bg-[#d8fa70]"><Mail size={19} /></a><a href={profileLinks.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-12 w-12 place-items-center rounded-full border border-line transition hover:bg-[#d8fa70]"><Linkedin size={19} /></a><a href={profileLinks.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="grid h-12 w-12 place-items-center rounded-full border border-line transition hover:bg-[#d8fa70]"><Github size={19} /></a></div></div></section>
+  </main>;
 }

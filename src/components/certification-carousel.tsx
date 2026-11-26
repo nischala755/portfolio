@@ -6,7 +6,7 @@ import { Award, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const certifications = [
-  { image: "/cert/comptia.jpg", title: "CompTIA Security+ (SY0-701)", issuer: "Udemy", skills: ["Cybersecurity", "Security operations", "Risk management"] },
+  { image: "/cert/comptia.jpg", title: "CompTIA Security+ preparation course", issuer: "Udemy", skills: ["Cybersecurity", "Security operations", "Risk management"] },
   { image: "/cert/1781615287261.jpg", title: "Data Engineering Professional Certificate", issuer: "Snowflake", skills: ["Data engineering", "Cloud data"] },
   { image: "/cert/1781615337127.jpg", title: "Generative AI Professional Certificate", issuer: "Snowflake", skills: ["Generative AI", "LLM concepts"] },
   { image: "/cert/1779520891528.jpg", title: "Microsoft Azure Essentials Professional Certificate", issuer: "Microsoft & LinkedIn", skills: ["Microsoft Azure", "Cloud computing"] },

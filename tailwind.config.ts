@@ -4,14 +4,14 @@ const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
-      fontFamily: { sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"] },
+      fontFamily: { sans: ["Arial", "Helvetica", "system-ui", "sans-serif"] },
       colors: {
-        canvas: "#f5f2ec",
-        panel: "#fffdf9",
-        line: "#ded8ce",
-        ink: "#201f1b",
-        muted: "#6e6960",
-        accent: "#285c9c"
+        canvas: "#f3f2ed",
+        panel: "#fffefa",
+        line: "#d9d8d0",
+        ink: "#20221e",
+        muted: "#666960",
+        accent: "#526e16"
       },
       boxShadow: { glow: "0 16px 60px rgba(72, 91, 115, .12)" }
     },

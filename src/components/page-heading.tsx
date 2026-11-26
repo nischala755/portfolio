@@ -1,3 +1,3 @@
 export function PageHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return <header><div className="flex items-center gap-2 text-xs uppercase tracking-[.16em] text-accent"><span className="h-1.5 w-1.5 rounded-full bg-current" />{eyebrow}</div><h1 className="mt-4 max-w-3xl text-4xl font-medium tracking-[-.045em] sm:text-5xl">{title}</h1></header>;
+  return <header className="border-b border-line pb-9"><p className="editorial-label">{eyebrow}</p><h1 className="mt-5 max-w-4xl text-4xl font-medium leading-[1.08] tracking-[-.055em] sm:text-6xl">{title}</h1></header>;
 }

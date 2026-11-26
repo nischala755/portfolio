@@ -7,3 +7,5 @@ out
 *.tsbuildinfo
 backend/.venv
 backend/*.db
+
+.vercel

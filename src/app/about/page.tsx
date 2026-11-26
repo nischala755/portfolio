@@ -1,45 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpenText, GraduationCap, UsersRound } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { AboutJourney } from "@/components/about-journey";
 import { CapabilityExplorer, ReachOutForm } from "@/components/about-interactive";
-import { PageHeading } from "@/components/page-heading";
 
 export default function AboutPage() {
-  return (
-    <main className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
-      <PageHeading eyebrow="More about me" title="An engineer who values useful systems and the people around them." />
-
-      <div className="mt-12 grid items-start gap-4 lg:grid-cols-[1.1fr_.9fr]">
-        <section className="relative overflow-hidden rounded-2xl border border-line bg-panel p-7 sm:p-9">
-          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-blue-400/[.08] blur-3xl" />
-          <p className="relative max-w-2xl text-lg leading-8 text-zinc-300">I&rsquo;m Nischala G. S., an Artificial Intelligence &amp; Machine Learning undergraduate at BNM Institute of Technology, Bengaluru. I work across backend systems, applied AI, computer vision, generative AI, and research engineering.</p>
-          <p className="relative mt-5 max-w-2xl leading-7 text-muted">Beyond coursework and engineering projects, I write, host conversations, and build technical communities. I try to make complex work understandable, measurable, and worth sharing.</p>
-          <div className="relative mt-9 flex flex-wrap gap-3">
-            <Link href="/achievements" className="rounded-full border border-line px-4 py-2 text-sm text-zinc-300 transition hover:bg-[#ede8df]">Achievements</Link>
-            <Link href="/endorsements" className="rounded-full border border-line px-4 py-2 text-sm text-zinc-300 transition hover:bg-[#ede8df]">Endorsements</Link>
-          </div>
-        </section>
-
-        <section className="grid gap-4 sm:grid-cols-[.75fr_1.25fr] lg:grid-cols-1">
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-panel p-2">
-            <Image src="/images/nischala-gs-profile.png" alt="Nischala G. S." width={800} height={800} className="aspect-[16/10] w-full rounded-xl object-cover object-[center_30%] lg:aspect-[16/8]" />
-          </div>
-          <div className="rounded-2xl border border-line bg-white/[.02] p-6">
-            <GraduationCap className="text-accent" size={20} />
-            <h2 className="mt-5 text-xl font-medium">Education</h2>
-            <p className="mt-3 text-sm leading-6 text-muted">B.E. in Artificial Intelligence &amp; Machine Learning<br />BNM Institute of Technology, Bengaluru<br />2023 &mdash; 2027</p>
-            <p className="mt-4 text-sm text-emerald-700">CGPA: 9.94 / 10 &middot; Semesters I&ndash;VI</p>
-          </div>
-        </section>
-      </div>
-
-      <section className="mt-16 grid gap-4 md:grid-cols-2">
-        <article className="rounded-2xl border border-line bg-panel p-7"><UsersRound className="text-accent" size={20} /><h2 className="mt-7 text-xl font-medium">Community &amp; leadership</h2><p className="mt-3 text-sm leading-7 text-muted">Chair, IEEE Computational Intelligence Society at BNMIT; Secretary and Events Head, TechIT Coding Club; and a volunteer with NSS and Youth4Parivarthan.</p></article>
-        <article className="rounded-2xl border border-line bg-panel p-7"><BookOpenText className="text-accent" size={20} /><h2 className="mt-7 text-xl font-medium">Learning in public</h2><p className="mt-3 text-sm leading-7 text-muted">Published eight books, hosted a podcast with over one lakh Spotify views, and continue to document ideas through projects, research, and community work.</p></article>
-      </section>
-
-      <CapabilityExplorer />
-      <ReachOutForm />
-    </main>
-  );
+  return <main className="mx-auto max-w-7xl px-5 pb-24 pt-14 sm:px-8"><header className="border-b border-line pb-12"><p className="editorial-label">About / The person</p><h1 className="mt-5 max-w-4xl text-5xl font-medium leading-[1.02] tracking-[-.065em] sm:text-7xl">An engineer, <span className="font-serif font-normal italic text-accent">still learning in public.</span></h1></header><div className="grid gap-12 pt-12 lg:grid-cols-[1.1fr_.9fr]"><div className="max-w-2xl"><p className="text-xl leading-9">I&rsquo;m Nischala G. S., an Artificial Intelligence &amp; Machine Learning undergraduate at BNM Institute of Technology, Bengaluru. I&rsquo;m also an incoming software engineering intern at Infoblox.</p><p className="mt-6 text-lg leading-8 text-muted">My work moves between backend systems, applied AI, computer vision, generative AI, and research engineering. I care about making complex work understandable, measurable, and useful to the people it reaches.</p><p className="mt-6 text-lg leading-8 text-muted">Beyond coursework and projects, I write, host conversations, and help build technical communities.</p><div className="mt-10 flex flex-wrap gap-6 text-sm font-medium"><Link href="/achievements" className="inline-flex items-center gap-2 border-b border-ink pb-1 hover:text-accent">Achievements <ArrowUpRight size={15} /></Link><Link href="/endorsements" className="inline-flex items-center gap-2 border-b border-ink pb-1 hover:text-accent">Endorsements <ArrowUpRight size={15} /></Link></div><div className="mt-14 border-t border-line pt-7"><p className="editorial-label">Education</p><p className="mt-4 text-lg font-medium">B.E. in Artificial Intelligence &amp; Machine Learning</p><p className="mt-2 text-sm leading-6 text-muted">BNM Institute of Technology, Bengaluru · Sep 2023–Jul 2027</p><p className="mt-2 text-sm text-accent">CGPA 9.94 / 10 · Through semester VII</p><div className="mt-6 grid gap-3 border-t border-line pt-5 text-sm text-muted sm:grid-cols-2"><p>Pre-university · Vijaya Composite P.U. College · 97.7%</p><p>Class X · Sree Saraswathi Vidya Mandira · 98.8%</p></div></div></div><div className="relative aspect-[4/4.5] self-start overflow-hidden rounded-[2rem] bg-[#d8fa70]"><Image src="/images/nischala-gs-profile.png" alt="Nischala G. S." fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover object-[center_30%]" /></div></div><AboutJourney /><section className="mt-20 grid gap-8 border-y border-line py-10 md:grid-cols-2"><div><p className="editorial-label">Community & leadership</p><p className="mt-4 max-w-md text-base leading-7 text-muted">Chair of IEEE Computational Intelligence Society at BNMIT, formerly Joint Secretary; former Secretary and Event Coordinator at TechIT Coding Club; volunteer with NSS and Youth4Parivarthan.</p></div><div><p className="editorial-label">Learning in public</p><p className="mt-4 max-w-md text-base leading-7 text-muted">Published eight books, hosted a podcast with over one lakh Spotify views, and continue to document ideas through projects and research.</p></div></section><CapabilityExplorer /><ReachOutForm /></main>;
 }
